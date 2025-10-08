@@ -1,6 +1,6 @@
 {
   "name": "create-yuhmak-app",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "CLI para crear proyectos React + Tailwind + Zustand con estructura base",
   "type": "module",
   "bin": {
