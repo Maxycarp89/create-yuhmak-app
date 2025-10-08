@@ -1,0 +1,17 @@
+{
+  "name": "create-yuhmak-app",
+  "version": "1.0.0",
+  "description": "CLI para crear proyectos React + Tailwind + Zustand con estructura base",
+  "type": "module",
+  "bin": {
+    "create-mi-proyecto": "./index.js"
+  },
+  "dependencies": {
+    "execa": "^8.0.0",
+    "fs-extra": "^11.1.1",
+    "inquirer": "^10.0.0"
+  },
+  "keywords": ["cli", "react", "vite", "tailwind", "zustand"],
+  "author": "   Maximiliano Costilla",
+  "license": "MIT"
+}
