@@ -1,29 +1,35 @@
-import { useCounter } from "./store/useCounter";
-import Card from "./components/Card";
+import React from 'react';
+import { useAuthStore } from './store/useAuthStore';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import Layout from './components/Layout';
 
-export default function App() {
-  const { count, increment, decrement } = useCounter();
+function App() {
+  const { isAuthenticated, isLoading } = useAuthStore();
 
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen gap-6">
-      <h1 className="text-4xl font-bold text-blue-600">🚀 React + Tailwind + Zustand</h1>
-      <Card>
-        <p className="text-xl">Contador: {count}</p>
-        <div className="flex gap-4 mt-4">
-          <button
-            onClick={decrement}
-            className="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600"
-          >
-            -
-          </button>
-          <button
-            onClick={increment}
-            className="px-4 py-2 bg-green-500 text-white rounded-xl hover:bg-green-600"
-          >
-            +
-          </button>
+  // Mostrar loading mientras se verifica la autenticación
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Cargando...</p>
         </div>
-      </Card>
-    </div>
+      </div>
+    );
+  }
+
+  // Si no está autenticado, mostrar login
+  if (!isAuthenticated) {
+    return <Login />;
+  }
+
+  // Si está autenticado, mostrar dashboard con layout
+  return (
+    <Layout>
+      <Dashboard />
+    </Layout>
   );
 }
+
+export default App;
